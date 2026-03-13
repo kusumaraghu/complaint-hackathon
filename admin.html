@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+<title>Admin Dashboard</title>
+
+<script src="https://cdn.tailwindcss.com"></script>
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+</head>
+
+<body class="bg-gradient-to-br from-indigo-500 via-purple-500 to-pink-500 min-h-screen p-6">
+
+<h1 class="text-4xl font-bold text-white mb-8 text-center">
+<i class="fa-solid fa-user-shield"></i> Admin Dashboard
+</h1>
+
+<!-- Stats Cards -->
+
+<div class="grid grid-cols-3 gap-6 mb-10">
+
+<div class="bg-white p-6 rounded-2xl shadow-xl text-center hover:scale-105 transition">
+<i class="fa-solid fa-list text-blue-500 text-2xl mb-2"></i>
+<h2 class="text-gray-500">Total Complaints</h2>
+<p class="text-3xl font-bold">{{ total }}</p>
+</div>
+
+<div class="bg-yellow-200 p-6 rounded-2xl shadow-xl text-center hover:scale-105 transition">
+<i class="fa-solid fa-clock text-yellow-700 text-2xl mb-2"></i>
+<h2 class="text-gray-600">Pending</h2>
+<p class="text-3xl font-bold">{{ pending }}</p>
+</div>
+
+<div class="bg-green-200 p-6 rounded-2xl shadow-xl text-center hover:scale-105 transition">
+<i class="fa-solid fa-check text-green-700 text-2xl mb-2"></i>
+<h2 class="text-gray-600">Resolved</h2>
+<p class="text-3xl font-bold">{{ resolved }}</p>
+</div>
+
+</div>
+
+<!-- Search Bar -->
+
+<input
+type="text"
+placeholder="🔍 Search complaints..."
+class="border p-3 rounded-xl mb-6 w-full shadow"
+/>
+
+<!-- Complaints -->
+
+<div class="grid gap-6">
+
+{% for c in complaints %}
+
+<div class="bg-white p-6 rounded-2xl shadow-xl hover:shadow-2xl transition">
+
+<div class="flex justify-between mb-3">
+
+<span class="text-sm text-blue-600 font-semibold">
+<i class="fa-solid fa-tag"></i> {{ c.category }}
+</span>
+
+<span
+class="text-xs px-3 py-1 rounded-full
+{% if c.priority == 'High' %} bg-red-500 text-white
+{% elif c.priority == 'Medium' %} bg-orange-400 text-white
+{% else %} bg-green-500 text-white
+{% endif %}
+">
+
+{{ c.priority }}
+
+</span>
+
+</div>
+
+<p class="mb-4 text-gray-700">
+<i class="fa-solid fa-comment"></i> {{ c.text }}
+</p>
+
+<div class="flex justify-between items-center">
+
+<span
+class="text-sm font-semibold
+{% if c.status == 'Resolved' %} text-green-600
+{% else %} text-yellow-600
+{% endif %}
+">
+
+{{ c.status }}
+
+</span>
+
+<div class="flex gap-2">
+
+<a href="/progress/{{ c.id }}">
+<button class="bg-yellow-500 text-white px-3 py-1 rounded-lg hover:bg-yellow-600">
+Start Work
+</button>
+</a>
+
+<a href="/resolve/{{ c.id }}">
+<button class="bg-green-500 text-white px-3 py-1 rounded-lg hover:bg-green-600">
+Resolve
+</button>
+</a>
+
+<a href="/delete/{{ c.id }}">
+<button class="bg-red-500 text-white px-3 py-1 rounded-lg hover:bg-red-600">
+Delete
+</button>
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+{% endfor %}
+
+</div>
+
+</body>
+
+</html>
