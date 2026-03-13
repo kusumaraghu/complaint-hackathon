@@ -16,14 +16,20 @@ def submit():
     text = request.form["text"]
     category = request.form["category"]
     priority = request.form["priority"]
+    location = request.form["location"]
 
     complaints.append({
         "id": next_id,
         "text": text,
         "category": category,
         "priority": priority,
+        "location": location,
         "status": "Pending"
     })
+
+    next_id += 1
+
+    return redirect("/")
 
     next_id += 1
 
